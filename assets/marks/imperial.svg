@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" shape-rendering="crispEdges">
+  <title>Imperial College London</title>
+  <path fill="#1926ba" d="M5 1h28v2h2v9H25v16h8v2h2v9H7v-2H5v-9h9V12H7v-2H5z"/>
+  <path fill="#344bfc" d="M5 1h28v9H24v18h9v9H5v-9h9V10H5z"/>
+  <path fill="#708dff" d="M5 1h28v1H6v8H5zM14 10h1v18h-1zM5 28h9v1H6v8H5z"/>
+  <path fill="#b9cffb" d="M7 3h24v6h-9v21h9v6H7v-6h9V9H7z"/>
+  <path fill="#fffbed" d="M7 3h24v5h-9v22h9v5H7v-5h9V8H7z"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" shape-rendering="crispEdges">
+  <title>Universitat Politècnica de Catalunya</title>
+  <path fill="#114e96" d="M14 1h12v1h3v2h3v2h2v2h2v3h2v3h1v12h-1v3h-2v3h-2v2h-2v2h-3v2h-3v1H14v-1h-3v-2H8v-2H6v-2H4v-3H2v-3H1V14h1v-3h2V8h2V6h2V4h3V2h3z"/>
+  <path fill="#0a6fc7" d="M14 1h12v1h3v2h3v2h2v2h2v3h1v3h1v11h-1v3h-2v3h-2v2h-2v2h-3v1h-3v1H14v-1h-3v-1H8v-2H6v-2H4v-2H2v-3H1V14h1v-3h2V8h2V6h2V4h3V2h3z"/>
+  <path fill="#51aaff" d="M14 1h12v1H14zM11 2h3v1h-3zM8 4h3v1H8zM6 6h2v1H6zM4 8h1v3H4zM2 11h1v3H2zM1 14h1v11H1z"/>
+  <g fill="#fffbed">
+    <path id="row" d="M11 6h3v1h1v3h-1v1h-3v-1h-1V7h1zM18 6h3v1h1v3h-1v1h-3v-1h-1V7h1zM25 6h3v1h1v3h-1v1h-3v-1h-1V7h1z"/>
+    <use href="#row" y="7"/>
+    <use href="#row" y="14"/>
+    <path fill-rule="evenodd" d="M10 28h2v5h2v-5h2v5h-1v1h-4v-1h-1zM17 28h5v1h1v3h-4v2h-2zM19 29v2h2v-2zM25 28h5v1h-4v4h4v1h-5v-1h-1v-4h1z"/>
+  </g>
+</svg>

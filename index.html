@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en-GB" data-sky="dusk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101322">
+  <title>Alex Melendez Ramos · Imperial College London</title>
+  <meta name="description" content="Alex Melendez Ramos, PhD student at Imperial College London. Research on training data for biomedical language models, cross-omics learning and patient trajectories.">
+  <link rel="canonical" href="https://mele0.github.io/">
+  <meta property="og:title" content="Alex Melendez Ramos">
+  <meta property="og:description" content="Machine learning for biomedicine at Imperial College London.">
+  <meta property="og:url" content="https://mele0.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:image" content="https://mele0.github.io/assets/london.png">
+  <meta property="og:image:alt" content="Pixel art of Westminster and the London Eye at sunset.">
+  <link rel="icon" href="assets/clock.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/page.css">
+  <noscript>
+    <style>
+      .switches,.art,#gallery{display:none}
+      .works noscript{display:contents}
+      .works img{width:100%;height:auto;image-rendering:pixelated}
+      .sky{background-image:url(assets/london.png);height:min(45vw,670px);min-height:290px}
+      @media(max-width:560px){
+        .sky{background-image:url(assets/london-mobile.png);height:clamp(398px,123vw,600px)}
+      }
+    </style>
+  </noscript>
+  <script defer src="assets/london.js"></script>
+  <script defer src="assets/thumbs/pixels.js"></script>
+  <script defer src="assets/thumbs/bioct.js"></script>
+  <script defer src="assets/thumbs/hypermix.js"></script>
+  <script defer src="assets/thumbs/timing.js"></script>
+  <script defer src="assets/thumbs/synlv.js"></script>
+  <script defer src="assets/thumbs/compression.js"></script>
+  <script defer src="assets/thumbs/trajectories.js"></script>
+  <script defer src="assets/thumbs/transcriptomics.js"></script>
+  <script defer src="assets/page.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="sky">
+    <canvas id="london" aria-hidden="true"></canvas>
+    <div class="toolbar">
+      <div class="local pixel">
+        <svg viewBox="0 0 18 18" width="22" height="22" aria-hidden="true" shape-rendering="crispEdges">
+          <path fill="#fa7662" fill-rule="evenodd" d="M6 1h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1H6v-1H4v-2H2v-2H1V6h1V4h2V2h2zm1 3v1H5v2H4v4h1v2h2v1h4v-1h2v-2h1V7h-1V5h-2V4z"/>
+          <path fill="#212f5d" d="M0 7h18v4H0z"/><path fill="#ffefcb" d="M2 8h14v2H2z"/>
+        </svg>
+        London <time id="time"></time>
+      </div>
+      <div class="switches">
+        <button id="light" type="button" aria-label="Switch to night sky" title="Switch to night sky">
+          <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
+            <path class="moon" fill="#ffde93" d="M6 1h3v1H7v2H6v4h1v2h2v1h4v-1h2v2h-2v2h-2v1H5v-1H3v-2H1V6h1V4h2V2h2Z"/>
+            <path class="moon" fill="#fff3cd" d="M12 2h1v2h2v1h-2v2h-1V5h-2V4h2zM4 3h2v1H4z"/>
+            <path class="sun" fill="#ffd47d" d="M7 0h2v3H7zM0 7h3v2H0zm13 0h3v2h-3zM7 13h2v3H7zM2 2h2v2H2zm10 0h2v2h-2zM2 12h2v2H2zm10 0h2v2h-2zM6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1z"/>
+          </svg>
+        </button>
+        <button id="motion" type="button" aria-label="Pause animations" title="Pause animations">
+          <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
+            <path class="pause" fill="currentColor" d="M3 2h4v12H3zm6 0h4v12H9z"/>
+            <path class="play" fill="currentColor" d="M3 1h2v1h2v1h2v2h2v1h2v1h2v2h-2v1h-2v1H9v2H7v1H5v1H3z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mast">
+      <h1>Alex Melendez Ramos</h1>
+      <p class="pixel">Machine learning for biomedicine</p>
+    </div>
+  </header>
+  <main id="main">
+    <section class="about" aria-label="About me">
+      <div class="bio">
+        <p>I’m a PhD student at <a href="https://profiles.imperial.ac.uk/alex.ramos24">Imperial College London</a>. I study how the choice of training data shapes what biomedical models learn.</p>
+        <p>I work on language models for biomedicine and continuous-time models of patient health. Before my PhD, I worked on genomics at Stanford and helped build nanosatellites in Barcelona.</p>
+      </div>
+      <figure class="portrait">
+        <img src="assets/alex.jpg" width="320" height="320" alt="Alex Melendez Ramos">
+      </figure>
+      <nav class="contact" aria-label="Contact and profiles">
+        <a href="mailto:amr24@ic.ac.uk">
+          <svg viewBox="0 0 20 18" aria-hidden="true"><path fill="#f3c58d" d="M1 3h18v13H1z"/><path fill="#fff1ce" d="M1 3h18v3H1zM4 6h12v2H4zm2 2h8v1H6zm2 1h4v2H8z"/><path fill="#b46b52" d="M1 5h2v1h2v2h2v1h2v1h2V9h2V8h2V6h2V5h2v2h-2v1h-2v2h-2v1h-2v1H9v-1H7v-1H5V8H3V7H1z"/></svg>
+          Email
+        </a>
+        <a href="https://github.com/Mele0">
+          <svg viewBox="0 0 20 18" aria-hidden="true"><path fill="#ddd8f5" d="M3 1h2v1h2v1h6V2h2V1h2v5h1v5h-2v2h-4v1h2v4H6v-2H3v-1H2v-2h1v1h2v1h2v-2H4v-1H2v-2H1V6h2z"/><path fill="#302b54" d="M4 7h12v4H4z"/><path fill="#fff0cf" d="M6 8h2v2H6zm6 0h2v2h-2z"/></svg>
+          GitHub
+        </a>
+        <a href="https://scholar.google.com/citations?user=sLOiu8IAAAAJ&amp;hl=en">
+          <svg viewBox="0 0 20 18" aria-hidden="true"><path fill="#648acf" d="M5 8h10v7H5z"/><path fill="#96c2ff" d="M9 2h2v1h3v1h2v1h2v1h2v2h-3v1h-2v1h-3v1H8v-1H5V9H3V8H0V6h2V5h2V4h2V3h3z"/><path fill="#fed192" d="M17 8h1v5h1v3h-3v-3h1z"/></svg>
+          Scholar
+        </a>
+        <a href="https://www.linkedin.com/in/alex-melendez-ramos/">
+          <svg viewBox="0 0 20 18" aria-hidden="true"><path fill="#649bd9" d="M2 1h16v16H2z"/><path fill="#eef5ff" d="M4 4h3v2H4zm0 3h3v8H4zm5 0h2v1h1V7h3v1h1v7h-3v-5h-2v5H9z"/></svg>
+          LinkedIn
+        </a>
+      </nav>
+    </section>
+
+    <ul class="affiliations" aria-label="Research affiliations">
+      <li><a href="https://profiles.imperial.ac.uk/alex.ramos24">
+        <img src="assets/marks/imperial.svg" width="40" height="40" alt="">
+        <span><strong>Imperial College London</strong><span>Doctoral researcher</span><span class="years">2025 – present</span></span>
+      </a></li>
+      <li><a href="https://www.stanford.edu/">
+        <img src="assets/marks/stanford.svg" width="40" height="40" alt="">
+        <span><strong>Stanford University</strong><span>Machine learning researcher</span><span class="years">2022 – 2024</span></span>
+      </a></li>
+      <li><a href="https://nanosatlab.upc.edu/en/welcome">
+        <img src="assets/marks/upc.svg" width="40" height="40" alt="">
+        <span><strong>UPC NanoSat Lab</strong><span>Astrodynamics researcher</span><span class="years">2021 – 2022</span></span>
+      </a></li>
+    </ul>
+
+    <section id="research" aria-labelledby="research-title">
+      <div class="research-head">
+        <h2 id="research-title">Research</h2>
+        <button id="gallery" type="button" aria-haspopup="dialog">
+          <svg width="16" height="14" viewBox="0 0 16 14" fill="currentColor" aria-hidden="true" shape-rendering="crispEdges">
+            <path fill-rule="evenodd" d="M0 0h16v14H0zm3 2v10h10V2zM1 2v2h1V2zm0 4v2h1V6zm0 4v2h1v-2zm13-8v2h1V2zm0 4v2h1V6zm0 4v2h1v-2z"/>
+            <path d="M6 4h1v1h2v1h2v2H9v1H7v1H6z"/>
+          </svg>
+          View gallery
+        </button>
+      </div>
+      <ul class="works">
+        <li id="bioct">
+          <button type="button" class="art" aria-label="Enlarge the BioCT animation" aria-haspopup="dialog">
+            <canvas width="160" height="120" data-research="bioct">Model size and the mix of biomedical and general text.</canvas>
+          </button>
+          <noscript><img width="160" height="120" src="assets/thumbs/bioct.png" alt="Model size and the mix of biomedical and general text."></noscript>
+          <div>
+            <h3>BioCT <span>Data mixtures and scaling</span></h3>
+            <p>For a fixed training budget, which mix of PubMed articles and web text works best for biomedical question answering? I study how that balance changes with model size.</p>
+            <p class="explanation" hidden>The white curve compares mixtures at one model size. The gold marker follows the peak. Height represents a hypothetical gain over fine-tuning the same model directly. The surface illustrates the question and uses no measured scores.</p>
+          </div>
+        </li>
+        <li id="hypermix">
+          <button type="button" class="art" aria-label="Enlarge the HyperMix animation" aria-haspopup="dialog">
+            <canvas width="160" height="120" data-research="hypermix">RNA and protein profiles linked by donor.</canvas>
+          </button>
+          <noscript><img width="160" height="120" src="assets/thumbs/hypermix.png" alt="RNA and protein profiles linked by donor."></noscript>
+          <div>
+            <h3>HyperMix <span>Cross-omics learning</span></h3>
+            <p>How many donors need both RNA and protein measurements? I test whether a language model can predict plasma protein levels from RNA with fewer paired samples than a graph model.</p>
+            <p class="explanation" hidden>The profiles stay fixed as more pairs are revealed. Each lilac line links RNA and protein profiles from one donor. The white diamond marks a new donor’s RNA. The dashed path leads to a possible protein prediction. The points are synthetic and the comparison remains open.</p>
+          </div>
+        </li>
+        <li id="timing">
+          <button type="button" class="art" aria-label="Enlarge the Timing Matters animation" aria-haspopup="dialog">
+            <canvas width="160" height="120" data-research="timing">Two records lose four readings at different times.</canvas>
+          </button>
+          <noscript><img width="160" height="120" src="assets/thumbs/timing.png" alt="Two records lose four readings at different times."></noscript>
+          <div>
+            <h3>Timing Matters <span>ICU prediction</span></h3>
+            <p>If half the readings in an ICU record disappear, does it matter which half? I compare scattered gaps with the loss of the most recent measurements.</p>
+            <p class="explanation" hidden>Four readings disappear from each row. Scattered gaps leave a recent observation close to the 24-hour prediction time. Removing the latest four creates a longer gap. In a MIMIC-IV experiment, the timing of observations lost more of its predictive value when the most recent readings disappeared.</p>
+          </div>
+        </li>
+        <li id="synlv">
+          <button type="button" class="art" aria-label="Enlarge the SynLV animation" aria-haspopup="dialog">
+            <canvas width="160" height="120" data-research="synlv">Two skill meters share one incomplete chart.</canvas>
+          </button>
+          <noscript><img width="160" height="120" src="assets/thumbs/synlv.png" alt="Two skill meters share one incomplete chart."></noscript>
+          <div>
+            <h3>SynLV <span>Survival prediction</span></h3>
+            <p>SynLV is a synthetic benchmark for survival prediction. It separates information lost to missing measurements from information a model fails to use.</p>
+            <div class="resources">
+              <a href="https://huggingface.co/datasets/Mele0/SynLV">Dataset</a>
+              <a href="https://github.com/Mele0/SynLV">Code</a>
+            </div>
+            <p class="explanation" hidden>The oracle knows how the synthetic records were generated. It sees exactly the same incomplete chart as the fitted model. The gap between their gauges illustrates how much predictive information the fitted model leaves unused.</p>
+          </div>
+        </li>
+        <li id="compression">
+          <button type="button" class="art" aria-label="Enlarge the temporal compression animation" aria-haspopup="dialog">
+            <canvas width="160" height="120" data-research="compression">An hourly screen selects one stay for a second pass in five-minute detail.</canvas>
+          </button>
+          <noscript><img width="160" height="120" src="assets/thumbs/compression.png" alt="An hourly screen selects one stay for a second pass in five-minute detail."></noscript>
+          <div>
+            <h3>Task-adaptive temporal compression</h3>
+            <p>Processing every five-minute reading is expensive. I study when hourly summaries suffice and which ICU stays benefit from a second look at full resolution.</p>
+            <p class="explanation" hidden>Each hourly summary keeps the minimum and maximum readings. For hypotension prediction, the hourly model selects some stays for a second pass at five-minute resolution. The second trace shows the entire stay returning to full detail.</p>
+          </div>
+        </li>
+        <li id="trajectories">
+          <button type="button" class="art" aria-label="Enlarge the patient trajectories animation" aria-haspopup="dialog">
+            <canvas width="160" height="120" data-research="trajectories">Irregular visits anchor a continuous curve with several possible futures.</canvas>
+          </button>
+          <noscript><img width="160" height="120" src="assets/thumbs/trajectories.png" alt="Irregular visits anchor a continuous curve with several possible futures."></noscript>
+          <div>
+            <h3>Longitudinal modelling <span>Patient trajectories</span></h3>
+            <p>Visits are unevenly spaced, and a patient’s condition can change between them. I use continuous-time models to estimate these trajectories and quantify uncertainty about what comes next.</p>
+            <p class="explanation" hidden>The dots are observations. The line estimates a path between visits. Beyond the latest visit, the dotted lines illustrate how several futures could follow the same history. Their spread is schematic.</p>
+          </div>
+        </li>
+        <li id="transcriptomics">
+          <button type="button" class="art" aria-label="Enlarge the Long COVID transcriptomics animation" aria-haspopup="dialog">
+            <canvas width="160" height="120" data-research="transcriptomics">Blood gene expression at baseline and recall.</canvas>
+          </button>
+          <noscript><img width="160" height="120" src="assets/thumbs/transcriptomics.png" alt="Blood gene expression at baseline and recall."></noscript>
+          <div>
+            <h3>Transcriptomics in long COVID</h3>
+            <p>I compare blood samples from two visits in the REACT study. Which links between gene expression and prolonged symptoms persist at the second visit?</p>
+            <div class="resources"><a href="https://www.imperial.ac.uk/medicine/research-and-impact/groups/react-study/studies/react-long-covid/">REACT study</a></div>
+            <p class="explanation" hidden>The arrows represent the direction of association between gene expression and symptom history in a group. A check marks the same direction at both visits. These illustrative patterns cannot diagnose an individual patient.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="papers" aria-labelledby="papers-title">
+      <h2 id="papers-title">Other papers</h2>
+      <ul class="papers">
+        <li>
+          <h3><a href="https://doi.org/10.2139/ssrn.7210198">EPC Mirage: Grid decarbonisation can overstate retrofit progress in carbon-weighted building energy ratings</a></h3>
+          <p>Alex Melendez-Ramos and Carles Vergara-Alert</p>
+          <div class="resources"><span>Working paper</span><a href="https://doi.org/10.2139/ssrn.7210198">SSRN</a></div>
+        </li>
+        <li>
+          <h3><a href="https://doi.org/10.1200/JCO.2024.42.16_suppl.11096">Evaluating disparities in receptor status, overall survival, and time to hormone therapy among women with breast cancer</a></h3>
+          <p>Kekoa A. Taparra, Nicole V. DeVille, Alex Melendez-Ramos et al.</p>
+          <div class="resources"><span>Journal of Clinical Oncology · 2024</span><a href="https://doi.org/10.1200/JCO.2024.42.16_suppl.11096">Abstract</a></div>
+        </li>
+        <li>
+          <h3><a href="https://doi.org/10.1109/BIBM58861.2023.10385960">Assessing tree-based phenotype prediction on the UK Biobank</a></h3>
+          <p>Alex Meléndez, Cayetana López, David Bonet et al.</p>
+          <div class="resources"><span>IEEE BIBM · 2023</span><a href="https://doi.org/10.1109/BIBM58861.2023.10385960">Paper</a><a href="https://github.com/Mele0/Phenotype_Prediction">Code</a></div>
+        </li>
+      </ul>
+    </section>
+    <section id="software" aria-labelledby="software-title">
+      <h2 id="software-title">Software</h2>
+      <dl class="software">
+        <div><dt><a href="https://github.com/Mele0/COUGHVID">COUGHVID</a></dt>
+        <dd>Convolutional and recurrent networks for identifying respiratory infections from cough recordings.</dd></div>
+        <div><dt><a href="https://github.com/Mele0/CKD-Patient-Profiling">CKD patient profiling</a></dt>
+        <dd>Clustering plasma protein profiles to study subgroups of people with chronic kidney disease.</dd></div>
+        <div><dt><a href="https://github.com/Mele0/Polybitrage">Polybitrage</a></dt>
+        <dd>A low-latency engine for comparing prices across prediction markets, with order-book depth and execution limits.</dd></div>
+        <div><dt><a href="https://github.com/Mele0/ACDS">ACDS</a></dt>
+        <dd>Attitude determination and control for CubeSats, from slowing the initial tumble to holding a target orientation.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <span>Alex Melendez Ramos</span>
+    <a class="pixel" href="#top">Back to London <span aria-hidden="true">↑</span></a>
+  </footer>
+
+  <dialog aria-labelledby="viewer-title">
+    <div class="viewer-header">
+      <h2 id="viewer-title" aria-live="polite" aria-atomic="true" tabindex="-1"></h2>
+      <button id="close" aria-label="Close" autofocus>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l14 14m0-14L3 17"/></svg>
+      </button>
+    </div>
+    <canvas id="large" width="160" height="120"></canvas>
+    <div class="controls">
+      <button id="playback" type="button">Pause</button>
+      <input id="seek" type="range" min="0" max="7.99" step="0.01" value="0" aria-label="Time in the illustration">
+      <output for="seek" aria-live="off"></output>
+    </div>
+    <p id="description"></p>
+    <div class="turn">
+      <button id="previous" type="button">← Previous</button>
+      <button id="next" type="button">Next →</button>
+    </div>
+  </dialog>
+</body>
+</html>
