@@ -14,6 +14,7 @@
     trajectories: 4,
     transcriptomics: 5.7,
     phenotype: 5.9,
+    disparities: 0.6,
     epc: 2.8,
     polybitrage: 3.9,
     acds: 1.1,
