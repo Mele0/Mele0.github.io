@@ -1,85 +1,124 @@
 ResearchPixels.register('transcriptomics', {
-  alt:'Whole-blood RNA at baseline and recall. Most illustrated group-level gene associations with long COVID history point in the same direction at both visits, with an exception.',
-  create({C,rect,dot,line,circle,box,label,studio,cache,gate,tau}) {
-    function tube(x,y,cap,shade,tag) {
-      // Rounded glass, a meniscus, a paper ID band and ridged vapour seal.
-      const body=(r,top,c)=>{
-        rect(x-r,top,2*r+1,y+57-top,c);
-        circle(x,y+57,r,c);
-      };
-      body(10,y+6,C.ink);body(9,y+6,C.sky);body(7,y+6,C.steel);
-      body(6,y+20,C.rust);body(5,y+22,C.red);
-      rect(x-6,y+19,13,2,C.pink);rect(x+3,y+22,3,36,C.rust);
-      rect(x-6,y+9,2,47,C.white);rect(x-5,y+56,2,4,C.pink);
-      rect(x+7,y+10,1,44,C.white);rect(x-6,y+12,12,1,C.fog);
-      for(let j=0;j<4;j++)rect(x+3,y+24+j*7,4,1,C.sand);
-      rect(x-9,y+31,19,15,C.sand);rect(x-8,y+30,15,15,C.paper);
-      label(tag,x,y+35,C.slate,'center');rect(x-8,y+31,1,13,C.white);
-      box(x-12,y-1,25,11,C.ink,2);box(x-11,y,23,9,shade,1);
-      rect(x-10,y,21,6,cap);rect(x-9,y,18,1,C.white);
-      for(let j=-9;j<=10;j+=3)rect(x+j,y+2,1,4,shade);
-    }
-    const base=cache(()=>{
-      studio(81,98);
-      box(5,99,66,8,C.ink,4);
-      tube(20,12,C.mint,C.teal,'T0');tube(48,36,C.gold,C.rust,'T1');
-      box(6,84,29,5,C.steel,2);
-      for(const x of [10,29])rect(x,72,3,13,C.fog);
-      box(6,68,29,6,C.fog,1);rect(7,68,27,2,C.sky);
-      for(const [y,title] of [[36,'BASELINE'],[80,'RECALL']]) {
-        label(title,115,y===36?15:95,C.paper,'center');
-        box(78,y-11,74,23,C.ink,3);box(79,y-10,72,21,C.slate,2);
-        for(let i=0;i<7;i++)box(81+10*i,y-8,8,17,C.night,1);
+  alt: 'Two blood drops reveal strands of RNA. Gene associations at baseline and recall slide into pairs. Most point the same way, but the highlighted pair falls on opposite sides of zero.',
+  still: 6.15,
+  create({C, rect, dot, line, circle, box, label, cross, cache, gate, mix, tau}) {
+    const {round, floor, sin, sqrt, max} = Math;
+    // Signed illustrations, in pixels. Both visits use the same zero and gene order.
+    const visits = [
+      {x: 40, title: 'BASELINE', dark: C.teal, mid: C.jade, light: C.mint, edge: C.ice,
+       values: [16, -12, 8, 18, -15, -9, 12]},
+      {x: 120, title: 'RECALL', dark: C.rust, mid: C.orange, light: C.gold, edge: C.light,
+       values: [10, -8, 5, 14, 11, -13, 7]},
+    ];
+    const plotY = 90;
+    const background = cache(() => {
+      rect(0, 0, 160, 120, C.ink);
+      for (let i=0; i<6; i++) {
+        const y = i*10;
+        rect(0, y, 160, 11, ['#101d35','#112039','#13233e','#162843','#182c47','#1b314f'][i]);
       }
+      for (let x=2; x<160; x+=6) for (let y=5; y<57; y+=6) dot(x, y, C.slate);
+      for (const [x,y] of [[11,18],[21,47],[56,10],[98,12],[141,45],[149,21]]) {
+        cross(x,y,C.fog,1); dot(x,y,C.sky);
+      }
+      box(2,63,156,55,C.steel,4);
+      box(3,64,154,53,C.ink,3);
+      for (const y of [70,80,100,110]) {
+        for(let x=10; x<153; x+=4) dot(x,y,C.slate);
+      }
+      cross(8,73,C.fog,1);
+      rect(7,107,3,1,C.fog);
     });
-    function strand(x,y,stop,v,t,color,shade,howMuch) {
-      const n=stop-x;
-      const pos=i=>{
-        const u=i/n;
-        const bend=y<30 ? u**4 : u;
-        return Math.round(y+(v-y)*bend+4*Math.sin(t*tau/4-i*.38));
-      };
-      for(let i=0;i<n*howMuch;i++){
-        const a=pos(i),b=pos(i+1);
-        if(i%3===1)rect(x+i,a+1,1,4,i%2?C.lilac:C.pink);
-        line(x+i,a,x+i+1,b,shade,2);dot(x+i,a,color);
+
+    // A tapered droplet and round lower bulb. The left rim picks up the lab light.
+    const radii = Array.from({length:43},(_,i) => i<26
+      ? round(i*.22*(1-i/26)+16*(i/26)**2*(3-2*i/26))
+      : floor(sqrt(max(0,16.3**2-(i-26)**2))));
+    function drop(v, k, t) {
+      const x=v.x, top=5+round(1.35*sin(t*tau/4+k*2.7));
+      const cy=top+26;
+      box(x-12,50,25,2,C.night,1);
+      for(let i=0; i<radii.length; i++) {
+        const r=radii[i], y=top+i;
+        rect(x-r-1,y,2*r+3,1,C.ink);
+        rect(x-r,y,2*r+1,1,i<28?'#ff8b89':'#af344e');
+        if(i>2 && i<15)dot(x-r,y,C.pink);
+        if(r>1)rect(x-r+1,y,r*2-1,1,'#a72c50');
+        if(r>2)rect(x-r+1,y,r*2-3,1,'#ed435a');
+        if(r>3)rect(x-r+1,y,r-2,1,'#ff6166');
+        if(r>5 && i<34)rect(x-r+2,y,r-5,1,'#fa4f60');
       }
-    }
-    const directions=[1,-1,1,1,-1,-1,1];
-    return t=>{
-      base();
-      for(const k of [0,1]){
-        const y=k?80:36;
-        const color=k?C.light:C.ice,shade=k?C.orange:C.jade;
-        // A short sequence is visible even in the opening pose.
-        strand(k?59:31,k?78:22,78,y,t,color,shade,.24+.76*gate(t,1.56+k*.28,2.52+k*.28,7.36,8));
-        const b=gate(t,k*.58,.56+k*.58,1.2+k*.42,1.7+k*.42);
-        if(b>.05) {
-          const x=k?48:20,top=k?36:12;
-          circle(x,top+29-b*6,1,C.pink);
-          for(const d of [-1,1]){
-            const u=x+d*12;
-            rect(u,top+26-10*b,1,7+17*b,C.sky);
-            for(const v of [top+26-10*b,top+33+7*b])line(u,v,u-d*4,v,C.ice);
-          }dot(x+2,top+30-b*9,C.paper);
+      circle(x,cy,13,'#bc2d50');
+      circle(x,cy+1,12,'#84254a');
+      circle(x,cy,11,'#4e193e');
+      // One backbone with short bases. The phase repeats exactly every four seconds.
+      const rise=gate(t,.1+k*.78,1.22+k*.78,7.1+k*.08,8);
+      const stop=round(6+13*rise);
+      const bend=j=>round(4.6*sin(j*.415-t*tau/4+k*1.6));
+      for(let j=1; j<=stop; j++){
+        const a=x+bend(j)-2, b=x+bend(j+1)-2, y=cy+10-j;
+        if(j%3===0 && j<19){
+          const c=[C.lilac,C.pink,C.sky,C.light][floor(j/3)%4];
+          const n=j===3||j===18?4:6;
+          rect(a+1,y,n,1,c); dot(a+n,y,C.white);
         }
-        for(let i=0;i<7;i++) {
-          const x=81+10*i, match=i!==4;
-          const sign=directions[i]*(k&&!match?-1:1);
-          const f=gate(t,2.48+i*.22+k*.35,2.83+i*.22+k*.35,7.17+(6-i)*.043,7.51+(6-i)*.043);
-          const h=Math.round(17*f);
-          if(h>1)box(x,y+8-h,8,h,sign===1?C.mint:C.gold,1);
-          if(h>12){
-            rect(x+3,y-3,2,7,C.night);
-            for(let j=0;j<3;j++)rect(x+3-j,y-sign*(4-j),2+j*2,1,C.night);
-          }
-          if(!k && gate(t,4.76+i*.15,5.13+i*.15,7,7.26)>.5) {
-            if(match){
-              line(x+1,57,x+3,59,C.ice,2);line(x+3,59,x+6,55,C.ice,2);
-            }else{
-              line(x+2,55,x+6,59,C.pink,2);line(x+2,59,x+6,55,C.pink,2);
-            }
-          }
+        line(a,y,b,y-1,v.dark,2); line(a,y,b,y-1,v.light);
+      }
+      for(const [a,b,n] of [[-13,1,3],[-12,-3,4],[-11,-5,2],[-10,-7,2],[-9,-8,2],[-7,-10,2]]) {
+        rect(x+a,cy+b,2,n,C.pink);
+      }
+      rect(x-12,cy-3,2,4,C.white);rect(x-11,cy-5,2,2,C.white);
+      dot(x-8,cy-9,C.white);rect(x+7,cy+11,3,1,C.red);
+      const shine=gate(t,.68+k*1.2,.95+k*1.2,.98+k*1.2,1.36+k*1.2);
+      if(shine>.2)cross(x-11,cy-3,C.white,round(3*shine));
+      label(v.title,x,54,v.light,'center');
+    }
+    function bar(x,h,v,slim) {
+      const n=round(Math.abs(h));
+      if(!n)return;
+      const y=plotY-(h>0?n:0);
+      const left=x-3+slim, width=7-2*slim;
+      rect(left,y,width,n,v.dark);
+      rect(left,y,width-1,n,v.mid);
+      rect(left+1,y,max(1,width-3),n,v.light);
+      rect(left,h>0?y:y+n-1,width-1,1,v.edge);
+      if(n>4)rect(left+1,h>0?y+1:y+n-3,1,2,v.edge);
+    }
+    return t=>{
+      background();
+      drop(visits[0],0,t);drop(visits[1],1,t);
+      // The time cue marks the second blood draw.
+      for(let j=0; j<3; j++) {
+        const x=67+10*j, f=gate(t,.4+j*.27,.72+j*.27,2+j*.24,2.4+j*.24);
+        const c=f>.6?C.white:f>.2?C.sky:C.fog;
+        line(x,23,x+5,28,c,2);line(x+5,28,x,33,c,2);
+      }
+      const join=gate(t,3.8,5.32,7.05,8);
+      const focus=gate(t,5.28,5.69,6.83,7.15);
+      const slim=round(2*sin(join*Math.PI));
+      const gap=round(6*(1-join));
+      for(const sign of [-1,1]){
+        const mid=80+gap*sign;
+        rect(sign<0?10:mid,plotY,70-gap,1,C.fog);
+      }
+      if(focus>.04){
+        const x=101, w=round(15-5*focus);
+        rect(x-w+1,69,w*2-1,43,'#32233f');
+        rect(x-w+1,plotY,w*2-1,1,C.fog);
+        for(const a of [-1,1]) for(const b of [-1,1]){
+          const u=x+a*w, v=plotY+b*21;
+          line(u,v,u-4*a,v,C.pink); line(u,v,u,v-4*b,C.pink);
+        }
+      }
+      for(let k=0;k<2;k++){
+        const v=visits[k];
+        for(let i=0; i<v.values.length; i++){
+          const start=.62+k*1.1+.19*i;
+          const level=gate(t,start,start+.66,7.12+.05*(6-i),7.69+.05*(6-i));
+          const origin=15+9*i+78*k, paired=17+20*i+8*k;
+          const x=round(mix(origin,paired,join));
+          if(level<.05)rect(x-2,plotY-1,5,3,C.steel);
+          else bar(x,level*v.values[i],v,slim);
         }
       }
     };

@@ -1,6 +1,6 @@
 # Alex Melendez Ramos
 
-[Academic website](https://mele0.github.io/) with an animated London skyline and ten research illustrations.
+[Academic website](https://mele0.github.io/) with an animated London skyline and eleven research illustrations.
 
 ## Local preview
 
@@ -13,7 +13,7 @@ Run `python3 -m http.server 8000` from the repository root and visit [localhost]
 - [Page controls](assets/page.js) handle the sky palette, motion preference and gallery. Select a thumbnail to open its illustration. Use the arrow keys to browse or adjust the focused timeline. Escape closes the viewer.
 - PNG stills exported from the canvases provide previews when scripting is disabled. The animated artwork uses Canvas 2D and vanilla JavaScript.
 
-The gallery covers [Biomedical](https://mele0.github.io/#biomedical), [Energy](https://mele0.github.io/#energy), [Datasets](https://mele0.github.io/#datasets), [Finance](https://mele0.github.io/#finance) and [Astrodynamics](https://mele0.github.io/#astrodynamics). Standalone GIFs are available for [EPC Mirage](assets/thumbs/epc.gif), [Polybitrage](assets/thumbs/polybitrage.gif) and [ACDS](assets/thumbs/acds.gif). The website renders each animation directly in Canvas and loads the GIFs only if opened separately.
+The gallery covers [Biomedical](https://mele0.github.io/#biomedical), [Energy](https://mele0.github.io/#energy), [Datasets](https://mele0.github.io/#datasets), [Finance](https://mele0.github.io/#finance) and [Astrodynamics](https://mele0.github.io/#astrodynamics). Standalone GIFs are available for [Long COVID transcriptomics](assets/thumbs/transcriptomics.gif), [UK Biobank phenotype prediction](assets/thumbs/phenotype.gif), [EPC Mirage](assets/thumbs/epc.gif), [Polybitrage](assets/thumbs/polybitrage.gif) and [ACDS](assets/thumbs/acds.gif). The website renders each animation directly in Canvas and loads the GIFs only if opened separately.
 
 The pixel-art research thumbnails were inspired by [Logan Mondal Bhamidipaty’s website](https://logan-mondal-bhamidipaty.com/) and [Canvas examples](https://github.com/FlyingWorkshop/logan-mondal-bhamidipaty/tree/main/assets/thumbs). The London scene and research artwork were drawn for this site.
 

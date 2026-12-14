@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="Pixel art of Westminster and the London Eye at sunset.">
   <link rel="icon" href="assets/clock.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/page.css?v=2">
+  <link rel="stylesheet" href="assets/page.css?v=3">
   <noscript>
     <style>
       .switches,.art,#gallery{display:none}
@@ -35,11 +35,12 @@
   <script defer src="assets/thumbs/synlv.js"></script>
   <script defer src="assets/thumbs/compression.js"></script>
   <script defer src="assets/thumbs/trajectories.js"></script>
-  <script defer src="assets/thumbs/transcriptomics.js"></script>
+  <script defer src="assets/thumbs/transcriptomics.js?v=2"></script>
+  <script defer src="assets/thumbs/phenotype.js"></script>
   <script defer src="assets/thumbs/epc.js"></script>
   <script defer src="assets/thumbs/polybitrage.js"></script>
   <script defer src="assets/thumbs/acds.js"></script>
-  <script defer src="assets/page.js?v=2"></script>
+  <script defer src="assets/page.js?v=3"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -198,14 +199,27 @@
         </li>
         <li id="transcriptomics">
           <button type="button" class="art" aria-label="Enlarge the Long COVID transcriptomics animation" aria-haspopup="dialog">
-            <canvas width="160" height="120" data-research="transcriptomics">Blood gene expression at baseline and recall.</canvas>
+            <canvas width="160" height="120" data-research="transcriptomics">Blood RNA profiles from two visits slide together to compare the direction of each gene’s association with symptom history.</canvas>
           </button>
-          <noscript><img width="160" height="120" src="assets/thumbs/transcriptomics.png" alt="Blood gene expression at baseline and recall."></noscript>
+          <noscript><img width="160" height="120" src="assets/thumbs/transcriptomics.png?v=2" alt="Blood RNA profiles from two visits slide together to compare the direction of each gene’s association with symptom history."></noscript>
           <div>
             <h3>Transcriptomics in long COVID</h3>
-            <p>I compare blood samples from two visits in the REACT study. Which links between gene expression and prolonged symptoms persist at the second visit?</p>
+            <p>Which links between gene expression and long COVID persist over time? I compare whole-blood RNA from two visits in the REACT study.</p>
             <div class="resources"><span class="review">Under review</span><a href="https://www.imperial.ac.uk/medicine/research-and-impact/groups/react-study/studies/react-long-covid/">REACT study</a></div>
-            <p class="explanation" hidden>The arrows represent the direction of association between gene expression and symptom history in a group. A check marks the same direction at both visits. These illustrative patterns cannot diagnose an individual patient.</p>
+            <p class="explanation" hidden>Each pair compares one gene at baseline (mint) and recall (gold). Above zero means higher expression in the group with a history of prolonged symptoms. The highlighted gene switches direction in this illustrative example.</p>
+          </div>
+        </li>
+        <li id="phenotype">
+          <button type="button" class="art" aria-label="Enlarge the UK Biobank phenotype prediction animation" aria-haspopup="dialog">
+            <canvas width="160" height="120" data-research="phenotype">Selected genetic variants light up a path through a decision tree. A chart compares a tree model and a linear model.</canvas>
+          </button>
+          <noscript><img width="160" height="120" src="assets/thumbs/phenotype.png" alt="Selected genetic variants light up a path through a decision tree. A chart compares a tree model and a linear model."></noscript>
+          <div>
+            <h3><a href="https://doi.org/10.1109/BIBM58861.2023.10385960">Assessing tree-based phenotype prediction on the UK Biobank</a></h3>
+            <p class="authors">Alex Meléndez, Cayetana López, David Bonet et al.</p>
+            <p>We compared the accuracy and runtime of nine tree-based methods and linear models across 24 traits.</p>
+            <div class="resources"><span>IEEE BIBM · 2023</span><a href="https://doi.org/10.1109/BIBM58861.2023.10385960">Paper</a><a href="https://github.com/Mele0/Phenotype_Prediction">Code</a></div>
+            <p class="explanation" hidden>Gold marks a random sample of genetic variants and a path through one tree. The bars and clock illustrate what we found for some traits. Boosted trees could make more accurate predictions in about the same time as linear models.</p>
           </div>
         </li>
       </ul>
@@ -214,11 +228,6 @@
           <h3><a href="https://doi.org/10.1200/JCO.2024.42.16_suppl.11096">Evaluating disparities in receptor status, overall survival, and time to hormone therapy among women with breast cancer</a></h3>
           <p>Kekoa A. Taparra, Nicole V. DeVille, Alex Melendez-Ramos et al.</p>
           <div class="resources"><span>Journal of Clinical Oncology · 2024</span><a href="https://doi.org/10.1200/JCO.2024.42.16_suppl.11096">Abstract</a></div>
-        </li>
-        <li>
-          <h3><a href="https://doi.org/10.1109/BIBM58861.2023.10385960">Assessing tree-based phenotype prediction on the UK Biobank</a></h3>
-          <p>Alex Meléndez, Cayetana López, David Bonet et al.</p>
-          <div class="resources"><span>IEEE BIBM · 2023</span><a href="https://doi.org/10.1109/BIBM58861.2023.10385960">Paper</a><a href="https://github.com/Mele0/Phenotype_Prediction">Code</a></div>
         </li>
       </ul>
     </section>
