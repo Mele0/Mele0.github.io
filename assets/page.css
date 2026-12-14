@@ -591,15 +591,8 @@ h3 a {
   text-decoration: none;
 }
 footer {
-  padding: 27px 0 46px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-top: 64px;
-  border-top: 1px solid var(--rule);
-  font-size: 15px;
-  color: var(--muted);
+  padding: 48px 0 46px;
+  text-align: right;
 }
 footer a {
   text-decoration: none;
@@ -881,8 +874,7 @@ dialog p {
     font-size: 15px;
   }
   footer {
-    flex-wrap: wrap;
-    padding-bottom: 24px;
+    padding: 36px 0 24px;
   }
   footer .pixel {
     font-size: 11px;
