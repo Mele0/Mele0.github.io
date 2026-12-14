@@ -34,8 +34,6 @@ h3,
 p,
 ul,
 li,
-dl,
-dd,
 figure {
   padding: 0;
   margin: 0;
@@ -394,8 +392,7 @@ ul {
 .affiliations a:hover strong {
   color: var(--accent);
 }
-section + section,
-.affiliations + section {
+section + section {
   margin-top: 62px;
 }
 section h2 {
@@ -431,14 +428,21 @@ section h2::after {
 .research-head {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 26px;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  font-size: 17px;
+  margin: 16px 0 42px;
+  scroll-margin-top: 16px;
 }
-.research-head h2 {
-  flex: 1;
-  margin: 0;
+.research-head a {
+  text-decoration: none;
+  padding: 6px 0;
+}
+.research-head a:is(:hover, :focus-visible) {
+  text-decoration: underline;
 }
 #gallery {
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -469,13 +473,12 @@ section h2::after {
 }
 .works li {
   display: grid;
-  grid-template-columns: 192px 1fr;
+  grid-template-columns: 216px 1fr;
   gap: 26px;
   align-items: start;
   scroll-margin-top: 32px;
 }
-h3,
-dt {
+h3 {
   font:
     600 21px/1.25 Source,
     Arial,
@@ -485,8 +488,7 @@ dt {
   text-wrap: pretty;
 }
 .works p,
-.papers p,
-.software dd {
+.papers p {
   margin-top: 6px;
   line-height: 1.47;
   color: #bdc2d5;
@@ -556,7 +558,14 @@ dialog canvas {
   color: var(--ink);
   text-decoration-style: solid;
 }
+.review {
+  font-style: italic;
+}
 .papers {
+  scroll-margin-top: 24px;
+  margin-top: 34px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
   gap: 26px;
 }
 .papers h3 {
@@ -571,25 +580,6 @@ dialog canvas {
 }
 .papers .resources {
   margin-top: 3px;
-}
-.software {
-  display: grid;
-  gap: 20px;
-}
-.software > div {
-  display: grid;
-  grid-template-columns: 192px 1fr;
-  gap: 26px;
-}
-dt {
-  font-size: 18px;
-  line-height: 1.5;
-}
-dt a {
-  text-decoration-style: dotted;
-}
-.software dd {
-  margin: 0;
 }
 footer {
   padding: 27px 0 46px;
@@ -618,7 +608,7 @@ dialog {
   background: var(--bg);
   color: var(--copy);
   padding: 16px 24px 14px;
-  width: min(528px, 94%);
+  width: min(94%, clamp(530px, 120dvh - 398px, 610px));
   max-height: 92dvh;
   border: 1px solid #444964;
   overscroll-behavior: contain;
@@ -723,9 +713,8 @@ dialog p {
     margin-top: 28px;
     gap: 12px;
   }
-  .works li,
-  .software > div {
-    grid-template-columns: 160px 1fr;
+  .works li {
+    grid-template-columns: 184px 1fr;
     gap: 20px;
   }
   .works p {
@@ -741,6 +730,12 @@ dialog p {
   }
   .mast {
     top: 16%;
+  }
+}
+@media (min-width: 561px) and (max-width: 760px) {
+  .research-head {
+    gap: 4px 12px;
+    font-size: 16px;
   }
 }
 @media (max-width: 700px) {
@@ -767,20 +762,14 @@ dialog p {
   .affiliations strong {
     font-size: 16px;
   }
-  .software > div {
-    display: block;
-  }
-  .software dd,
   .papers p {
     margin-top: 3px;
     font-size: 16px;
   }
-  .software dt,
   .papers h3 {
     font-size: 18px;
   }
-  section + section,
-  .affiliations + section {
+  section + section {
     margin-top: 48px;
   }
 }
@@ -793,23 +782,19 @@ dialog p {
     padding-top: 26px;
   }
   .bio {
-    display: contents;
+    display: block;
     font-size: 18px;
   }
   .about {
-    display: grid;
-    grid-template-columns: 1fr 88px;
-    gap: 13px 15px;
+    display: flow-root;
   }
   .portrait {
+    float: right;
     width: 88px;
-    margin: 5px 0 0;
-  }
-  .bio p + p {
-    grid-column: 1/-1;
-    margin: 0;
+    margin: 5px 0 6px 16px;
   }
   .contact {
+    margin-top: 13px;
     gap: 3px 17px;
   }
   .contact a {
@@ -828,13 +813,19 @@ dialog p {
     margin-bottom: 23px;
   }
   .research-head {
-    margin-bottom: 18px;
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    justify-content: space-between;
+    font-size: 16px;
+    gap: 4px 14px;
+    margin: 15px 0 30px;
   }
   #gallery {
     font-size: 15px;
+    margin-left: 0;
   }
   .works li {
-    grid-template-columns: min(43%, 160px) 1fr;
+    grid-template-columns: min(47%, 184px) 1fr;
     gap: 12px 16px;
     align-items: center;
   }
@@ -913,7 +904,11 @@ dialog p {
     gap: 12px;
   }
   .research-head {
-    gap: 9px;
+    font-size: 15px;
+    gap: 4px 10px;
+  }
+  #gallery {
+    font-size: 14px;
   }
   .mast p {
     font-size: 10px;
@@ -928,7 +923,12 @@ dialog p {
     font-size: 16px;
   }
   .works li {
-    grid-template-columns: 40% 1fr;
+    grid-template-columns: 44% 1fr;
+  }
+}
+@media (max-width: 316px) {
+  .research-head {
+    grid-template-columns: repeat(2, max-content);
   }
 }
 @media (prefers-reduced-motion: reduce) {

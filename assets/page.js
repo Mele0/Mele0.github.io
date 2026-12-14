@@ -13,6 +13,9 @@
     compression: 2.1,
     trajectories: 4,
     transcriptomics: 5.1,
+    epc: 2.8,
+    polybitrage: 3.9,
+    acds: 1.1,
   };
   let selected = 0,
     viewer = null,

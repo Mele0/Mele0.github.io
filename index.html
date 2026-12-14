@@ -8,14 +8,14 @@
   <meta name="description" content="Alex Melendez Ramos, PhD student at Imperial College London. Research on training data for biomedical language models, cross-omics learning and patient trajectories.">
   <link rel="canonical" href="https://mele0.github.io/">
   <meta property="og:title" content="Alex Melendez Ramos">
-  <meta property="og:description" content="Machine learning for biomedicine at Imperial College London.">
+  <meta property="og:description" content="AI for Biomedicine at Imperial College London.">
   <meta property="og:url" content="https://mele0.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:image" content="https://mele0.github.io/assets/london.png">
   <meta property="og:image:alt" content="Pixel art of Westminster and the London Eye at sunset.">
   <link rel="icon" href="assets/clock.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/page.css">
+  <link rel="stylesheet" href="assets/page.css?v=2">
   <noscript>
     <style>
       .switches,.art,#gallery{display:none}
@@ -36,7 +36,10 @@
   <script defer src="assets/thumbs/compression.js"></script>
   <script defer src="assets/thumbs/trajectories.js"></script>
   <script defer src="assets/thumbs/transcriptomics.js"></script>
-  <script defer src="assets/page.js"></script>
+  <script defer src="assets/thumbs/epc.js"></script>
+  <script defer src="assets/thumbs/polybitrage.js"></script>
+  <script defer src="assets/thumbs/acds.js"></script>
+  <script defer src="assets/page.js?v=2"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -68,18 +71,18 @@
     </div>
     <div class="mast">
       <h1>Alex Melendez Ramos</h1>
-      <p class="pixel">Machine learning for biomedicine</p>
+      <p class="pixel">AI for Biomedicine</p>
     </div>
   </header>
   <main id="main">
     <section class="about" aria-label="About me">
-      <div class="bio">
-        <p>I’m a PhD student at <a href="https://profiles.imperial.ac.uk/alex.ramos24">Imperial College London</a>. I study how the choice of training data shapes what biomedical models learn.</p>
-        <p>I work on language models for biomedicine and continuous-time models of patient health. Before my PhD, I worked on genomics at Stanford and helped build nanosatellites in Barcelona.</p>
-      </div>
       <figure class="portrait">
         <img src="assets/alex.jpg" width="320" height="320" alt="Alex Melendez Ramos">
       </figure>
+      <div class="bio">
+        <p>I’m a PhD student at <a href="https://profiles.imperial.ac.uk/alex.ramos24">Imperial College London</a>. I study how to train language models for medicine and what the timing of clinical tests tells us beyond the results.</p>
+        <p>At Stanford, I built models to predict health outcomes from genomic data. Before that, I wrote software to stabilise nanosatellites at UPC in Barcelona.</p>
+      </div>
       <nav class="contact" aria-label="Contact and profiles">
         <a href="mailto:amr24@ic.ac.uk">
           <svg viewBox="0 0 20 18" aria-hidden="true"><path fill="#f3c58d" d="M1 3h18v13H1z"/><path fill="#fff1ce" d="M1 3h18v3H1zM4 6h12v2H4zm2 2h8v1H6zm2 1h4v2H8z"/><path fill="#b46b52" d="M1 5h2v1h2v2h2v1h2v1h2V9h2V8h2V6h2V5h2v2h-2v1h-2v2h-2v1h-2v1H9v-1H7v-1H5V8H3V7H1z"/></svg>
@@ -115,17 +118,23 @@
       </a></li>
     </ul>
 
-    <section id="research" aria-labelledby="research-title">
-      <div class="research-head">
-        <h2 id="research-title">Research</h2>
-        <button id="gallery" type="button" aria-haspopup="dialog">
-          <svg width="16" height="14" viewBox="0 0 16 14" fill="currentColor" aria-hidden="true" shape-rendering="crispEdges">
-            <path fill-rule="evenodd" d="M0 0h16v14H0zm3 2v10h10V2zM1 2v2h1V2zm0 4v2h1V6zm0 4v2h1v-2zm13-8v2h1V2zm0 4v2h1V6zm0 4v2h1v-2z"/>
-            <path d="M6 4h1v1h2v1h2v2H9v1H7v1H6z"/>
-          </svg>
-          View gallery
-        </button>
-      </div>
+    <nav id="research" class="research-head" aria-label="Research areas">
+      <a href="#biomedical">Biomedical</a>
+      <a href="#energy">Energy</a>
+      <a href="#datasets">Datasets</a>
+      <a href="#finance">Finance</a>
+      <a href="#astrodynamics">Astrodynamics</a>
+      <button id="gallery" type="button" aria-haspopup="dialog">
+        <svg width="16" height="14" viewBox="0 0 16 14" fill="currentColor" aria-hidden="true" shape-rendering="crispEdges">
+          <path fill-rule="evenodd" d="M0 0h16v14H0zm3 2v10h10V2zM1 2v2h1V2zm0 4v2h1V6zm0 4v2h1v-2zm13-8v2h1V2zm0 4v2h1V6zm0 4v2h1v-2z"/>
+          <path d="M6 4h1v1h2v1h2v2H9v1H7v1H6z"/>
+        </svg>
+        View gallery
+      </button>
+    </nav>
+
+    <section id="biomedical" aria-labelledby="biomedical-title">
+      <h2 id="biomedical-title">Biomedical</h2>
       <ul class="works">
         <li id="bioct">
           <button type="button" class="art" aria-label="Enlarge the BioCT animation" aria-haspopup="dialog">
@@ -135,6 +144,7 @@
           <div>
             <h3>BioCT <span>Data mixtures and scaling</span></h3>
             <p>For a fixed training budget, which mix of PubMed articles and web text works best for biomedical question answering? I study how that balance changes with model size.</p>
+            <div class="resources"><span class="review">Under review</span></div>
             <p class="explanation" hidden>The white curve compares mixtures at one model size. The gold marker follows the peak. Height represents a hypothetical gain over fine-tuning the same model directly. The surface illustrates the question and uses no measured scores.</p>
           </div>
         </li>
@@ -146,6 +156,7 @@
           <div>
             <h3>HyperMix <span>Cross-omics learning</span></h3>
             <p>How many donors need both RNA and protein measurements? I test whether a language model can predict plasma protein levels from RNA with fewer paired samples than a graph model.</p>
+            <div class="resources"><span class="review">Under review</span></div>
             <p class="explanation" hidden>The profiles stay fixed as more pairs are revealed. Each lilac line links RNA and protein profiles from one donor. The white diamond marks a new donor’s RNA. The dashed path leads to a possible protein prediction. The points are synthetic and the comparison remains open.</p>
           </div>
         </li>
@@ -157,9 +168,82 @@
           <div>
             <h3>Timing Matters <span>ICU prediction</span></h3>
             <p>If half the readings in an ICU record disappear, does it matter which half? I compare scattered gaps with the loss of the most recent measurements.</p>
+            <div class="resources"><span class="review">Under review</span></div>
             <p class="explanation" hidden>Four readings disappear from each row. Scattered gaps leave a recent observation close to the 24-hour prediction time. Removing the latest four creates a longer gap. In a MIMIC-IV experiment, the timing of observations lost more of its predictive value when the most recent readings disappeared.</p>
           </div>
         </li>
+        <li id="compression">
+          <button type="button" class="art" aria-label="Enlarge the temporal compression animation" aria-haspopup="dialog">
+            <canvas width="160" height="120" data-research="compression">An hourly screen selects one stay for a second pass in five-minute detail.</canvas>
+          </button>
+          <noscript><img width="160" height="120" src="assets/thumbs/compression.png" alt="An hourly screen selects one stay for a second pass in five-minute detail."></noscript>
+          <div>
+            <h3>Task-adaptive temporal compression</h3>
+            <p>Processing every five-minute reading is expensive. I study when hourly summaries suffice and which ICU stays benefit from a second look at full resolution.</p>
+            <div class="resources"><span class="review">Under review</span></div>
+            <p class="explanation" hidden>Each hourly summary keeps the minimum and maximum readings. For hypotension prediction, the hourly model selects some stays for a second pass at five-minute resolution. The second trace shows the entire stay returning to full detail.</p>
+          </div>
+        </li>
+        <li id="trajectories">
+          <button type="button" class="art" aria-label="Enlarge the patient trajectories animation" aria-haspopup="dialog">
+            <canvas width="160" height="120" data-research="trajectories">Irregular visits anchor a continuous curve with several possible futures.</canvas>
+          </button>
+          <noscript><img width="160" height="120" src="assets/thumbs/trajectories.png" alt="Irregular visits anchor a continuous curve with several possible futures."></noscript>
+          <div>
+            <h3>Longitudinal modelling <span>Patient trajectories</span></h3>
+            <p>Visits are unevenly spaced, and a patient’s condition can change between them. I use continuous-time models to estimate these trajectories and quantify uncertainty about what comes next.</p>
+            <div class="resources"><span class="review">Under review</span></div>
+            <p class="explanation" hidden>The dots are observations. The line estimates a path between visits. Beyond the latest visit, the dotted lines illustrate how several futures could follow the same history. Their spread is schematic.</p>
+          </div>
+        </li>
+        <li id="transcriptomics">
+          <button type="button" class="art" aria-label="Enlarge the Long COVID transcriptomics animation" aria-haspopup="dialog">
+            <canvas width="160" height="120" data-research="transcriptomics">Blood gene expression at baseline and recall.</canvas>
+          </button>
+          <noscript><img width="160" height="120" src="assets/thumbs/transcriptomics.png" alt="Blood gene expression at baseline and recall."></noscript>
+          <div>
+            <h3>Transcriptomics in long COVID</h3>
+            <p>I compare blood samples from two visits in the REACT study. Which links between gene expression and prolonged symptoms persist at the second visit?</p>
+            <div class="resources"><span class="review">Under review</span><a href="https://www.imperial.ac.uk/medicine/research-and-impact/groups/react-study/studies/react-long-covid/">REACT study</a></div>
+            <p class="explanation" hidden>The arrows represent the direction of association between gene expression and symptom history in a group. A check marks the same direction at both visits. These illustrative patterns cannot diagnose an individual patient.</p>
+          </div>
+        </li>
+      </ul>
+      <ul id="papers" class="papers" aria-label="Published biomedical papers">
+        <li>
+          <h3><a href="https://doi.org/10.1200/JCO.2024.42.16_suppl.11096">Evaluating disparities in receptor status, overall survival, and time to hormone therapy among women with breast cancer</a></h3>
+          <p>Kekoa A. Taparra, Nicole V. DeVille, Alex Melendez-Ramos et al.</p>
+          <div class="resources"><span>Journal of Clinical Oncology · 2024</span><a href="https://doi.org/10.1200/JCO.2024.42.16_suppl.11096">Abstract</a></div>
+        </li>
+        <li>
+          <h3><a href="https://doi.org/10.1109/BIBM58861.2023.10385960">Assessing tree-based phenotype prediction on the UK Biobank</a></h3>
+          <p>Alex Meléndez, Cayetana López, David Bonet et al.</p>
+          <div class="resources"><span>IEEE BIBM · 2023</span><a href="https://doi.org/10.1109/BIBM58861.2023.10385960">Paper</a><a href="https://github.com/Mele0/Phenotype_Prediction">Code</a></div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="energy" aria-labelledby="energy-title">
+      <h2 id="energy-title">Energy</h2>
+      <ul class="works">
+        <li id="epc">
+          <button type="button" class="art" aria-label="Enlarge the EPC Mirage animation" aria-haspopup="dialog">
+            <canvas width="160" height="120" data-research="epc">A shop’s energy rating rises as the power grid changes. The building stays the same.</canvas>
+          </button>
+          <noscript><img width="160" height="120" src="assets/thumbs/epc.png" alt="A shop’s energy rating rises as the power grid changes. The building stays the same."></noscript>
+          <div>
+            <h3>EPC Mirage <span>Building energy ratings</span></h3>
+            <p>A cleaner grid can improve a building’s carbon rating even when its energy use stays the same. Carles Vergara-Alert and I study how much of the apparent progress reflects changes to the rating formula.</p>
+            <div class="resources"><a href="https://doi.org/10.2139/ssrn.7210198" title="EPC Mirage: Grid decarbonisation can overstate retrofit progress in carbon-weighted building energy ratings">Working paper</a><a href="https://github.com/Mele0/EPC">Code and data</a></div>
+            <p class="explanation" hidden>Watch the shop as wind turbines replace the power station. The shop uses the same electricity throughout. When the certificate uses a lower emissions factor for electricity, its grade improves without a retrofit. The two grades illustrate the mechanism.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="datasets" aria-labelledby="datasets-title">
+      <h2 id="datasets-title">Datasets</h2>
+      <ul class="works">
         <li id="synlv">
           <button type="button" class="art" aria-label="Enlarge the SynLV animation" aria-haspopup="dialog">
             <canvas width="160" height="120" data-research="synlv">Two skill meters share one incomplete chart.</canvas>
@@ -175,75 +259,43 @@
             <p class="explanation" hidden>The oracle knows how the synthetic records were generated. It sees exactly the same incomplete chart as the fitted model. The gap between their gauges illustrates how much predictive information the fitted model leaves unused.</p>
           </div>
         </li>
-        <li id="compression">
-          <button type="button" class="art" aria-label="Enlarge the temporal compression animation" aria-haspopup="dialog">
-            <canvas width="160" height="120" data-research="compression">An hourly screen selects one stay for a second pass in five-minute detail.</canvas>
+      </ul>
+    </section>
+
+    <section id="finance" aria-labelledby="finance-title">
+      <h2 id="finance-title">Finance</h2>
+      <ul class="works">
+        <li id="polybitrage">
+          <button type="button" class="art" aria-label="Enlarge the Polybitrage animation" aria-haspopup="dialog">
+            <canvas width="160" height="120" data-research="polybitrage">Two market prices cross. The order book shows how much of the price gap is available.</canvas>
           </button>
-          <noscript><img width="160" height="120" src="assets/thumbs/compression.png" alt="An hourly screen selects one stay for a second pass in five-minute detail."></noscript>
+          <noscript><img width="160" height="120" src="assets/thumbs/polybitrage.png" alt="Two market prices cross. The order book shows how much of the price gap is available."></noscript>
           <div>
-            <h3>Task-adaptive temporal compression</h3>
-            <p>Processing every five-minute reading is expensive. I study when hourly summaries suffice and which ICU stays benefit from a second look at full resolution.</p>
-            <p class="explanation" hidden>Each hourly summary keeps the minimum and maximum readings. For hypotension prediction, the hourly model selects some stays for a second pass at five-minute resolution. The second trace shows the entire stay returning to full detail.</p>
-          </div>
-        </li>
-        <li id="trajectories">
-          <button type="button" class="art" aria-label="Enlarge the patient trajectories animation" aria-haspopup="dialog">
-            <canvas width="160" height="120" data-research="trajectories">Irregular visits anchor a continuous curve with several possible futures.</canvas>
-          </button>
-          <noscript><img width="160" height="120" src="assets/thumbs/trajectories.png" alt="Irregular visits anchor a continuous curve with several possible futures."></noscript>
-          <div>
-            <h3>Longitudinal modelling <span>Patient trajectories</span></h3>
-            <p>Visits are unevenly spaced, and a patient’s condition can change between them. I use continuous-time models to estimate these trajectories and quantify uncertainty about what comes next.</p>
-            <p class="explanation" hidden>The dots are observations. The line estimates a path between visits. Beyond the latest visit, the dotted lines illustrate how several futures could follow the same history. Their spread is schematic.</p>
-          </div>
-        </li>
-        <li id="transcriptomics">
-          <button type="button" class="art" aria-label="Enlarge the Long COVID transcriptomics animation" aria-haspopup="dialog">
-            <canvas width="160" height="120" data-research="transcriptomics">Blood gene expression at baseline and recall.</canvas>
-          </button>
-          <noscript><img width="160" height="120" src="assets/thumbs/transcriptomics.png" alt="Blood gene expression at baseline and recall."></noscript>
-          <div>
-            <h3>Transcriptomics in long COVID</h3>
-            <p>I compare blood samples from two visits in the REACT study. Which links between gene expression and prolonged symptoms persist at the second visit?</p>
-            <div class="resources"><a href="https://www.imperial.ac.uk/medicine/research-and-impact/groups/react-study/studies/react-long-covid/">REACT study</a></div>
-            <p class="explanation" hidden>The arrows represent the direction of association between gene expression and symptom history in a group. A check marks the same direction at both visits. These illustrative patterns cannot diagnose an individual patient.</p>
+            <h3>Polybitrage <span>Prediction markets</span></h3>
+            <p>Polybitrage compares prices for related outcomes across prediction markets. When it finds a mismatch, it checks the order books to see how many contracts are available at those prices.</p>
+            <div class="resources"><a href="https://github.com/Mele0/Polybitrage">Code</a></div>
+            <p class="explanation" hidden>A three-goal win is a subset of all wins. Gold tracks bids for the narrower outcome. Mint tracks asking prices for the broader one. When gold rises above mint, the blocks show how many lots still have a positive gap at the available prices. The quotes are illustrative.</p>
           </div>
         </li>
       </ul>
     </section>
 
-    <section id="papers" aria-labelledby="papers-title">
-      <h2 id="papers-title">Other papers</h2>
-      <ul class="papers">
-        <li>
-          <h3><a href="https://doi.org/10.2139/ssrn.7210198">EPC Mirage: Grid decarbonisation can overstate retrofit progress in carbon-weighted building energy ratings</a></h3>
-          <p>Alex Melendez-Ramos and Carles Vergara-Alert</p>
-          <div class="resources"><span>Working paper</span><a href="https://doi.org/10.2139/ssrn.7210198">SSRN</a></div>
-        </li>
-        <li>
-          <h3><a href="https://doi.org/10.1200/JCO.2024.42.16_suppl.11096">Evaluating disparities in receptor status, overall survival, and time to hormone therapy among women with breast cancer</a></h3>
-          <p>Kekoa A. Taparra, Nicole V. DeVille, Alex Melendez-Ramos et al.</p>
-          <div class="resources"><span>Journal of Clinical Oncology · 2024</span><a href="https://doi.org/10.1200/JCO.2024.42.16_suppl.11096">Abstract</a></div>
-        </li>
-        <li>
-          <h3><a href="https://doi.org/10.1109/BIBM58861.2023.10385960">Assessing tree-based phenotype prediction on the UK Biobank</a></h3>
-          <p>Alex Meléndez, Cayetana López, David Bonet et al.</p>
-          <div class="resources"><span>IEEE BIBM · 2023</span><a href="https://doi.org/10.1109/BIBM58861.2023.10385960">Paper</a><a href="https://github.com/Mele0/Phenotype_Prediction">Code</a></div>
+    <section id="astrodynamics" aria-labelledby="astrodynamics-title">
+      <h2 id="astrodynamics-title">Astrodynamics</h2>
+      <ul class="works">
+        <li id="acds">
+          <button type="button" class="art" aria-label="Enlarge the ACDS animation" aria-haspopup="dialog">
+            <canvas width="160" height="120" data-research="acds">A tumbling CubeSat slows its rotation and holds a steady orientation above Earth.</canvas>
+          </button>
+          <noscript><img width="160" height="120" src="assets/thumbs/acds.png" alt="A tumbling CubeSat slows its rotation and holds a steady orientation above Earth."></noscript>
+          <div>
+            <h3>ACDS <span>CubeSat attitude control</span></h3>
+            <p>A CubeSat can tumble after deployment. I worked on the software that slows its spin, estimates its orientation and keeps it pointing in the right direction.</p>
+            <div class="resources"><a href="https://github.com/Mele0/ACDS">Code</a></div>
+            <p class="explanation" hidden>The solar panels make the initial tumble visible. As the spin slows, the controller aligns the satellite with a reference direction. The brackets turn green when it holds that orientation. The motion illustrates the control sequence.</p>
+          </div>
         </li>
       </ul>
-    </section>
-    <section id="software" aria-labelledby="software-title">
-      <h2 id="software-title">Software</h2>
-      <dl class="software">
-        <div><dt><a href="https://github.com/Mele0/COUGHVID">COUGHVID</a></dt>
-        <dd>Convolutional and recurrent networks for identifying respiratory infections from cough recordings.</dd></div>
-        <div><dt><a href="https://github.com/Mele0/CKD-Patient-Profiling">CKD patient profiling</a></dt>
-        <dd>Clustering plasma protein profiles to study subgroups of people with chronic kidney disease.</dd></div>
-        <div><dt><a href="https://github.com/Mele0/Polybitrage">Polybitrage</a></dt>
-        <dd>A low-latency engine for comparing prices across prediction markets, with order-book depth and execution limits.</dd></div>
-        <div><dt><a href="https://github.com/Mele0/ACDS">ACDS</a></dt>
-        <dd>Attitude determination and control for CubeSats, from slowing the initial tumble to holding a target orientation.</dd></div>
-      </dl>
     </section>
   </main>
 
